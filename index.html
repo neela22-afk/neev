@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #ffb6c1;
+}
+
+/* HOME SCREEN */
+.home {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #ff4d6d;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* VIEWER */
+.viewer {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOOK */
+.book {
+    width: 360px;
+    background: black;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+/* MEDIA (SQUARE) */
+.media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: none;
+}
+
+/* TEXT */
+.textbox {
+    background: #111;
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgmusic" loop>
+    <source src="song.mp3.mp3" type="audio/mp3">
+</audio>
+
+<!-- HOME -->
+<div class="home" id="home">
+    <div class="btn" onclick="openBook()">📘 Open Book</div>
+</div>
+
+<!-- BOOK VIEW -->
+<div class="viewer" id="viewer">
+
+<div class="book">
+
+    <!-- 20 IMAGES -->
+    <img class="media" src="image1.jpeg">
+    <img class="media" src="image2.jpeg">
+    <img class="media" src="image3.jpeg">
+    <img class="media" src="image4.jpeg">
+    <img class="media" src="image5.jpeg">
+
+    <img class="media" src="image6.jpeg">
+    <img class="media" src="image7.jpeg">
+    <img class="media" src="image8.jpeg">
+    <img class="media" src="image9.jpeg">
+    <img class="media" src="image10.jpeg">
+
+    <img class="media" src="image11.jpeg">
+    <img class="media" src="image12.jpeg">
+    <img class="media" src="image13.jpeg">
+    <img class="media" src="image14.jpeg">
+    <img class="media" src="image15.jpeg">
+
+    <img class="media" src="image16.jpeg">
+    <img class="media" src="image17.jpeg">
+    <img class="media" src="image18.jpeg">
+    <img class="media" src="image19.jpeg">
+    <img class="media" src="image20.jpeg">
+
+    <!-- 5 VIDEOS -->
+    <video class="media" src="video1.mp4" muted playsinline></video>
+    <video class="media" src="video2.mp4" muted playsinline></video>
+    <video class="media" src="video3.mp4" muted playsinline></video>
+    <video class="media" src="video4.mp4" muted playsinline></video>
+    <video class="media" src="video5.mp4" muted playsinline></video>
+
+    <!-- TEXT -->
+    <div class="textbox">
+        <p id="desc"></p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+let media = document.querySelectorAll(".media");
+let index = 0;
+let timer;
+let music = document.getElementById("bgmusic");
+
+/* 💗 TEXTS */
+let texts = [
+"That was the moment everything quietly started.",
+"I didn’t realize you were becoming important to me.",
+"Some memories stay even when nothing special happened.",
+"You were just there… and that was enough for me.",
+"I still remember how normal everything felt back then.",
+
+"Things started changing without any announcement.",
+"I noticed you more than I ever planned to.",
+"Talking to you started feeling different.",
+"I started waiting for messages I used to ignore.",
+"You slowly became part of my everyday thoughts.",
+
+"I began overthinking even the smallest things.",
+"You stayed in my mind longer than you should have.",
+"Even silence between us felt meaningful.",
+"I cared more than I ever said out loud.",
+"Something in me quietly shifted because of you.",
+
+"I still replay moments I shouldn’t remember this clearly.",
+"Distance never really made anything fade.",
+"Missing you became a quiet habit.",
+"You were still there in my thoughts, always.",
+"Some feelings don’t really know how to leave.",
+
+"Nothing dramatic ever happened… but it still meant something.",
+"You became a memory I never knew I was keeping.",
+"It was never loud, just constant.",
+"I don’t even know what this was, but it mattered.",
+"And somehow… it still does."
+];
+
+/* OPEN BOOK */
+function openBook() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("viewer").style.display = "flex";
+
+    music.volume = 0.5;
+    music.play().catch(()=>{});
+
+    showSlide(0);
+}
+
+/* SHOW SLIDE */
+function showSlide(i) {
+
+    media.forEach(m => {
+        m.style.display = "none";
+
+        if (m.tagName === "VIDEO") {
+            m.pause();
+            m.currentTime = 0;
+        }
+    });
+
+    let current = media[i];
+    current.style.display = "block";
+
+    document.getElementById("desc").innerText = texts[i];
+
+    if (current.tagName === "VIDEO") {
+        current.muted = true;
+        current.load();
+        current.play().catch(()=>{});
+        timer = setTimeout(nextSlide, 3500);
+    } else {
+        timer = setTimeout(nextSlide, 3000);
+    }
+
+    index = i;
+}
+
+/* NEXT */
+function nextSlide() {
+    index++;
+    if (index >= media.length) index = 0;
+    showSlide(index);
+}
+
+</script>
+
+</body>
+</html>
